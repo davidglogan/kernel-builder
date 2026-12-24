@@ -41,3 +41,23 @@ jobs:
           ( cd kernel-abi-check/bindings/python && cargo clippy -- -D warnings )
       - name: Clippy (build2cmake)
         run: ( cd build2cmake && cargo clippy -- -D warnings )
+
+  test:
+    name: Cargo test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-cargo-test-${{ hashFiles('**/Cargo.lock') }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cargo test (kernel-abi-check)
+        run: ( cd kernel-abi-check/kernel-abi-check && cargo test )
+      - name: Cargo test (build2cmake)
+        run: ( cd build2cmake && cargo test )

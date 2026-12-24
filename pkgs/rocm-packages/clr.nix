@@ -112,6 +112,9 @@ stdenv.mkDerivation {
       "1100"
       "1101"
       "1102"
+      "1103"
+      "1150"
+      "1151"
     ] (target: "gfx${target}");
   };
 
