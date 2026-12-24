@@ -232,10 +232,12 @@ fn check_or_infer_target_dir(
             let absolute = std::path::absolute(build_toml)?;
             match absolute.parent() {
                 Some(parent) => Ok(parent.to_owned()),
-                None => bail!(
-                    "Cannot get parent path of `{}`",
-                    build_toml.to_string_lossy()
-                ),
+                None => {
+                    bail!(
+                        "Cannot get parent path of `{}`",
+                        build_toml.to_string_lossy()
+                    );
+                }
             }
         }
     }
@@ -354,7 +356,9 @@ fn clean(
         if dir.exists() && is_empty_dir(&dir)? {
             match fs::remove_dir(&dir) {
                 Ok(_) => println!("Removed empty directory: {}", dir.to_string_lossy()),
-                Err(e) => eyre::bail!("Failed to remove directory `{}`: {e:?}", dir.display()),
+                Err(e) => {
+                    eyre::bail!("Failed to remove directory `{}`: {e:?}", dir.display());
+                }
             }
         }
     }

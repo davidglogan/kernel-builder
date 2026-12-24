@@ -24,7 +24,9 @@ pub fn write_torch_ext_xpu(
 ) -> Result<FileSet> {
     let torch_ext = match build.torch.as_ref() {
         Some(torch_ext) => torch_ext,
-        None => bail!("Build configuration does not have `torch` section"),
+        None => {
+            bail!("Build configuration does not have `torch` section");
+        }
     };
 
     let mut file_set = FileSet::default();

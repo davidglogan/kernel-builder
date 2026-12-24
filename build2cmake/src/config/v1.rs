@@ -120,7 +120,7 @@ fn convert_kernels(v1_kernels: HashMap<String, Kernel>) -> Result<HashMap<String
             // We need to add an affix to avoid conflict with the CUDA kernel.
             let rocm_name = format!("{name}_rocm");
             if kernels.contains_key(&rocm_name) {
-                bail!("Found an existing kernel with name `{rocm_name}` while expanding `{name}`")
+                bail!("Found an existing kernel with name `{rocm_name}` while expanding `{name}`");
             }
 
             kernels.insert(

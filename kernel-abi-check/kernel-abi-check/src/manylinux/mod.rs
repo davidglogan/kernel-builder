@@ -123,7 +123,9 @@ impl ArchStr for Architecture {
             Architecture::PowerPc64 if matches!(endiannes, Endianness::Little) => "ppc64le",
             Architecture::S390x => "s390x",
             Architecture::X86_64 => "x86_64",
-            _ => bail!("Unsupported architecture: {:?}", self),
+            _ => {
+                bail!("Unsupported architecture: {:?}", self);
+            }
         }
         .to_string())
     }
